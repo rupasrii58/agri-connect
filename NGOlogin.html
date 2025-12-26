@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>NGO Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg, #abf973, #7db7f1);
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Card */
+.ngo-card {
+  background: white;
+  width: 360px;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+}
+
+.ngo-card h2 {
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+.ngo-card p {
+  text-align: center;
+  color: gray;
+  margin-bottom: 25px;
+}
+
+/* Inputs */
+.form-group {
+  margin-bottom: 15px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 5px;
+  color: #555;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+  outline: none;
+  font-size: 14px;
+}
+
+.form-group input:focus {
+  border-color: #4f46e5;
+}
+
+/* Button */
+button {
+  width: 100%;
+  padding: 12px;
+  border-radius: 12px;
+  border: none;
+  background: #4f46e5;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  margin-top: 10px;
+}
+
+button:hover {
+  background: #4338ca;
+}
+
+/* Footer text */
+.footer-text {
+  text-align: center;
+  font-size: 12px;
+  color: gray;
+  margin-top: 15px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="ngo-card">
+  <h2>NGO Login</h2>
+  <p>Road Issue Verification System</p>
+
+  <div class="form-group">
+    <label>Name</label>
+    <input type="text" id="name" placeholder="Enter your name">
+  </div>
+
+  <div class="form-group">
+    <label>Organisation</label>
+    <input type="text" id="org" placeholder="NGO organisation name">
+  </div>
+
+  <div class="form-group">
+    <label>Phone Number</label>
+    <input type="tel" id="phone" placeholder="10-digit mobile number">
+  </div>
+
+  <div class="form-group">
+    <label>Head Office</label>
+    <input type="text" id="office" placeholder="City / Location">
+  </div>
+
+  <button onclick="submitForm()">Login</button>
+
+  <div class="footer-text">
+    Authorized NGO access only
+  </div>
+</div>
+
+<script>
+function submitForm() {
+  const name = document.getElementById("name").value.trim();
+  const org = document.getElementById("org").value.trim();
+  const phone = document.getElementById("phone").value.trim();
+  const office = document.getElementById("office").value.trim();
+
+  if (!name || !org || !phone || !office) {
+    alert("Please fill all details");
+    return;
+  }
+
+  if (!/^[0-9]{10}$/.test(phone)) {
+    alert("Enter a valid 10-digit phone number");
+    return;
+  }
+
+  // Save NGO name for dashboard use
+  localStorage.setItem("ngoName", name);
+  localStorage.setItem("ngoOrg", org);
+
+  // Redirect to NGO dashboard
+  window.location.href = "NGO.html"; 
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Nearby Transporters</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f6f8f9;
+}
+
+.header {
+  background: white;
+  padding: 15px 30px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.container { display: flex; }
+
+.sidebar {
+  width: 240px;
+  background: white;
+  padding: 20px;
+  border-right: 1px solid #e5e7eb;
+  min-height: calc(100vh - 70px);
+}
+
+.sidebar div {
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.sidebar .active {
+  background: #ecfdf5;
+  color: green;
+  font-weight: bold;
+}
+
+.main {
+  flex: 1;
+  padding: 30px;
+}
+
+.transporter-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  margin-bottom: 20px;
+  border: 1px solid #e5e7eb;
+}
+
+.card-top {
+  display: flex;
+  justify-content: space-between;
+}
+
+.available {
+  background: #dcfce7;
+  color: green;
+  padding: 6px 12px;
+  border-radius: 20px;
+}
+
+.info {
+  margin-top: 10px;
+  color: #555;
+}
+
+.cost-box {
+  background: #f9fafb;
+  padding: 12px;
+  border-radius: 8px;
+  margin: 15px 0;
+  display: flex;
+  justify-content: space-between;
+}
+
+.actions {
+  display: flex;
+  gap: 10px;
+}
+
+.call-btn {
+  border: 1px solid #cbd5e1;
+  background: white;
+  padding: 10px 16px;
+  border-radius: 8px;
+  text-decoration: none;
+  color: black;
+}
+
+.pickup-btn {
+  flex: 1;
+  background: #0aa635;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+  <h2>Farmer Dashboard</h2>
+  <p>Nearby Transporters</p>
+</div>
+
+<div class="container">
+
+  <div class="sidebar">
+    <div onclick="goToCrops()">🌱 My Crops</div>
+    <div class="active">Community</div>
+    <div>🚚 Transporters</div>
+    <div>📈 Market Prices</div>
+    
+  </div>
+
+  <div class="main">
+    <h2>Nearby Transporters</h2>
+    <p>Find GPS-based nearby transporters</p>
+
+    <!-- Transporter -->
+    <div class="transporter-card">
+      <div class="card-top">
+        <h3>Raj Transport Services</h3>
+        <span class="available">Available</span>
+      </div>
+
+      <div class="info">📍 2.5 km away | ⭐ 4.8</div>
+      <div class="info">🚚 Large Truck | Capacity: 50 quintals | ₹25/km</div>
+
+      <div class="cost-box">
+        <span>Est. cost (50km)</span>
+        <b>₹1250</b>
+      </div>
+
+      <div class="actions">
+        <a href="tel:+919876543210" class="call-btn">📞 Call</a>
+        <button class="pickup-btn" onclick="requestPickup('Raj Transport Services')">
+          Request Pickup
+        </button>
+      </div>
+    </div>
+
+    <!-- Transporter 2 -->
+    <div class="transporter-card">
+      <div class="card-top">
+        <h3>Kumar Logistics</h3>
+        <span class="available">Available</span>
+      </div>
+
+      <div class="info">📍 3.2 km away | ⭐ 4.6</div>
+      <div class="info">🚚 Medium Truck | Capacity: 30 quintals | ₹22/km</div>
+
+      <div class="cost-box">
+        <span>Est. cost (40km)</span>
+        <b>₹880</b>
+      </div>
+
+      <div class="actions">
+        <a href="tel:+919912345678" class="call-btn">📞 Call</a>
+        <button class="pickup-btn" onclick="requestPickup('Kumar Logistics')">
+          Request Pickup
+        </button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+
+
+function requestPickup(name) {
+  alert("Pickup request sent to " + name);
+}
+</script>
+
+</body>
+</html>

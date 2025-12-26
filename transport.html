@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Vehicle Details</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background: #f4f6fb;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.card {
+  background: #ffffff;
+  width: 100%;
+  max-width: 420px;
+  padding: 30px;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+  text-align: center;
+}
+
+.icon {
+  width: 60px;
+  height: 60px;
+  margin: 0 auto 15px;
+  border-radius: 50%;
+  background: #e7efff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.icon img {
+  width: 32px;
+}
+
+h2 {
+  margin: 10px 0;
+  font-size: 22px;
+}
+
+.subtitle {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 25px;
+}
+
+.form-group {
+  text-align: left;
+  margin-bottom: 18px;
+}
+
+label {
+  font-size: 14px;
+  font-weight: 600;
+  display: block;
+  margin-bottom: 6px;
+}
+
+select, input {
+  width: 100%;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border: 1px solid #d0d7e2;
+  font-size: 14px;
+  outline: none;
+}
+
+select:focus,
+input:focus {
+  border-color: #1e5bff;
+}
+
+button {
+  width: 100%;
+  margin-top: 15px;
+  padding: 14px;
+  background: #1e5bff;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #1747c8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="icon">
+    <!-- Truck icon (SVG) -->
+    <img src="https://cdn-icons-png.flaticon.com/512/743/743007.png" alt="truck">
+  </div>
+
+  <h2>Vehicle Details</h2>
+  <p class="subtitle">Enter your vehicle information to get started</p>
+
+  <div class="form-group">
+    <label>Vehicle Type *</label>
+    <select id="vehicleType">
+      <option value="">Select vehicle type</option>
+      <option>Mini Truck</option>
+      <option>Truck</option>
+      <option>Tractor</option>
+      <option>Pickup Van</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>Capacity *</label>
+    <select id="capacity">
+      <option value="">Select capacity</option>
+      <option>1 Ton</option>
+      <option>2 Tons</option>
+      <option>5 Tons</option>
+      <option>10 Tons</option>
+    </select>
+  </div>
+
+  <div class="form-group">
+    <label>Plate Number *</label>
+    <input type="text" id="plate" placeholder="e.g., MH12AB1234">
+  </div>
+
+  <button onclick="submitVehicle()">Continue to Dashboard</button>
+</div>
+
+<script>
+function submitVehicle() {
+  const type = document.getElementById("vehicleType").value;
+  const capacity = document.getElementById("capacity").value;
+  const plate = document.getElementById("plate").value;
+
+  if (!type || !capacity || !plate) {
+    alert("Please fill all vehicle details");
+    return;
+  }
+
+  // Store data (optional)
+  localStorage.setItem("vehicleType", type);
+  localStorage.setItem("capacity", capacity);
+  localStorage.setItem("plateNumber", plate);
+
+  // Redirect
+  window.location.href = "dashboard.html";
+}
+</script>
+
+</body>
+</html>

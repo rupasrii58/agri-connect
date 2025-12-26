@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Report Problem</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #f5f5f5;
+}
+
+/* LAYOUT */
+.container {
+  display: flex;
+  height: 100vh;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 230px;
+  background: white;
+  padding: 20px;
+  border-right: 1px solid #e5e7eb;
+}
+
+.menu-item {
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.menu-item.active {
+  background: #eef4ff;
+  color: #1e5bff;
+  font-weight: bold;
+}
+
+/* MAIN CONTENT */
+.main {
+  flex: 1;
+  padding: 20px;
+}
+
+/* Main outer box */
+.main-container {
+  width: 100%;
+  height: calc(100vh - 40px);
+  border: 3px solid #1e3a8a;
+  border-radius: 12px;
+  position: relative;
+  background: white;
+}
+
+/* Upload card */
+.upload-card {
+  width: 220px;
+  height: 180px;
+  border: 2px solid #1e3a8a;
+  border-radius: 12px;
+  position: absolute;
+  top: 40px;
+  right: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  cursor: pointer;
+  background-color: #e0ecff;
+}
+
+.upload-card p {
+  font-size: 16px;
+  color: #1e3a8a;
+}
+
+/* Text area */
+#problemInput {
+  width: 60%;
+  height: 150px;
+  margin: 40px;
+  padding: 10px;
+  font-size: 16px;
+  display: none;
+}
+
+/* Image preview */
+#preview {
+  margin: 40px;
+  max-width: 300px;
+  display: none;
+  border: 1px solid #ccc;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- LEFT SIDEBAR -->
+  <div class="sidebar">
+    <div class="menu-item" onclick="goTo('farmer.html')">🌾 My Crop</div>
+    <div class="menu-item" onclick="goTo('transport.html')">🚚 Transporter</div>
+    <div class="menu-item" onclick="goTo('market.html')">💰 Market Price</div>
+    <div class="menu-item active">⚠ Problems</div>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="main">
+    <div class="main-container">
+
+      <div class="upload-card" onclick="openOptions()">
+        <p>
+          Add a <br>
+          <strong>picture</strong><br>
+          or<br>
+          <strong>problem</strong>
+        </p>
+      </div>
+
+      <input type="file" id="imageInput" accept="image/*">
+      <textarea id="problemInput" placeholder="Type your problem here..."></textarea>
+      <img id="preview">
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+const imageInput = document.getElementById("imageInput");
+const problemInput = document.getElementById("problemInput");
+const preview = document.getElementById("preview");
+
+imageInput.style.display = "none";
+
+function openOptions() {
+  const choice = prompt("Type 'image' to upload a picture or 'text' to add a problem:");
+
+  if (choice === "image") {
+    imageInput.click();
+  } 
+  else if (choice === "text") {
+    problemInput.style.display = "block";
+    problemInput.focus();
+  }
+}
+
+imageInput.addEventListener("change", function () {
+  const file = this.files[0];
+  if (file) {
+    const reader = new FileReader();
+    reader.onload = function () {
+      preview.src = reader.result;
+      preview.style.display = "block";
+    };
+    reader.readAsDataURL(file);
+  }
+});
+
+/* Sidebar navigation */
+function goTo(page) {
+  window.location.href = page;
+}
+</script>
+
+</body>
+</html>

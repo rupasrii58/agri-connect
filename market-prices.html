@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Market Prices | Farmer Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f6f8f9;
+  color: #111827;
+}
+
+/* Header */
+.header {
+  background: white;
+  padding: 15px 30px;
+  border-bottom: 1px solid #e5e7eb;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h2 {
+  margin: 0;
+  font-size: 20px;
+}
+
+.header p {
+  margin: 4px 0 0;
+  color: gray;
+  font-size: 14px;
+}
+
+.header-icons {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.notification {
+  position: relative;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.notification span {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  background: red;
+  color: white;
+  font-size: 10px;
+  padding: 2px 5px;
+  border-radius: 50%;
+}
+
+/* Layout */
+.container {
+  display: flex;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 240px;
+  background: white;
+  padding: 20px;
+  border-right: 1px solid #e5e7eb;
+  min-height: calc(100vh - 70px);
+}
+
+.sidebar div {
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.sidebar .active {
+  background: #ecfdf5;
+  color: #16a34a;
+  font-weight: bold;
+}
+
+/* Main */
+.main {
+  flex: 1;
+  padding: 30px;
+}
+
+.main h2 {
+  margin-top: 0;
+}
+
+.subtitle {
+  color: #6b7280;
+  margin-bottom: 25px;
+}
+
+/* Cards grid */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 20px;
+}
+
+/* Price card */
+.price-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+}
+
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.card-header h3 {
+  margin: 0;
+}
+
+.mandi {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.price {
+  margin: 15px 0 5px;
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.per {
+  font-size: 14px;
+  color: #6b7280;
+}
+
+.change {
+  margin-top: 8px;
+  font-size: 14px;
+}
+
+.up {
+  color: #16a34a;
+}
+
+.down {
+  color: #dc2626;
+}
+
+.updated {
+  margin-top: 12px;
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+/* Alerts box */
+.alert-box {
+  margin-top: 30px;
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  border: 1px solid #e5e7eb;
+}
+
+.alert-box h3 {
+  margin-top: 0;
+}
+
+.alert-box p {
+  color: #6b7280;
+}
+
+.alert-box button {
+  margin-top: 15px;
+  background: #16a34a;
+  color: white;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Header -->
+<div class="header">
+  <div>
+    <h2>Farmer Dashboard</h2>
+    <p>Welcome back, <b>TRISHA</b></p>
+  </div>
+
+  <div class="header-icons">
+    <div class="notification">🔔<span>2</span></div>
+    <div>⎋</div>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <div onclick="goTo('farmer.html')">📋 My Crops</div>
+    <div onclick="goTo('transporters.html')">Community</div>
+    <div class="active">🚚 Transporters</div>
+    <div class="active">📈 Market Prices</div>
+    
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+    <h2>Market Prices</h2>
+    <p class="subtitle">Live market prices for various crops</p>
+
+    <div class="cards">
+      <!-- Wheat -->
+      <div class="price-card">
+        <div class="card-header">
+          <h3>Wheat</h3>
+          🔊
+        </div>
+        <div class="mandi">District Mandi</div>
+        <div class="price">₹2,050</div>
+        <div class="per">per quintal</div>
+        <div class="change up">▲ +2.5%</div>
+        <div class="updated">Updated 2 hours ago</div>
+      </div>
+
+      <!-- Rice -->
+      <div class="price-card">
+        <div class="card-header">
+          <h3>Rice</h3>
+          🔊
+        </div>
+        <div class="mandi">District Mandi</div>
+        <div class="price">₹3,200</div>
+        <div class="per">per quintal</div>
+        <div class="change down">▼ -1.5%</div>
+        <div class="updated">Updated 2 hours ago</div>
+      </div>
+
+      <!-- Corn -->
+      <div class="price-card">
+        <div class="card-header">
+          <h3>Corn</h3>
+          🔊
+        </div>
+        <div class="mandi">District Mandi</div>
+        <div class="price">₹1,800</div>
+        <div class="per">per quintal</div>
+        <div class="change up">▲ +2.9%</div>
+        <div class="updated">Updated 3 hours ago</div>
+      </div>
+
+      <!-- Soybean -->
+      <div class="price-card">
+        <div class="card-header">
+          <h3>Soybean</h3>
+          🔊
+        </div>
+        <div class="mandi">District Mandi</div>
+        <div class="price">₹4,500</div>
+        <div class="per">per quintal</div>
+        <div class="change">No change</div>
+        <div class="updated">Updated 1 hour ago</div>
+      </div>
+
+      <!-- Cotton -->
+      <div class="price-card">
+        <div class="card-header">
+          <h3>Cotton</h3>
+          🔊
+        </div>
+        <div class="mandi">District Mandi</div>
+        <div class="price">₹5,800</div>
+        <div class="per">per quintal</div>
+        <div class="change up">▲ +1.8%</div>
+        <div class="updated">Updated 4 hours ago</div>
+      </div>
+
+      <!-- Sugarcane -->
+      <div class="price-card">
+        <div class="card-header">
+          <h3>Sugarcane</h3>
+          🔊
+        </div>
+        <div class="mandi">District Mandi</div>
+        <div class="price">₹300</div>
+        <div class="per">per quintal</div>
+        <div class="change up">▲ +1.7%</div>
+        <div class="updated">Updated 5 hours ago</div>
+      </div>
+    </div>
+
+    <!-- Price Alert -->
+    <div class="alert-box">
+      <h3>Price Alerts</h3>
+      <p>Set up alerts to get notified when prices reach your target</p>
+      <button onclick="createAlert()">Create Alert</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function goTo(page) {
+  location.href = page;
+}
+
+function createAlert() {
+  alert("Price alert feature coming soon!");
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Transporter Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: #f6f8fb;
+}
+
+/* HEADER */
+.header {
+  background: white;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #eee;
+}
+
+.header h2 {
+  margin: 0;
+}
+
+.header p {
+  margin: 4px 0 0;
+  color: gray;
+}
+
+.header-icons {
+  display: flex;
+  gap: 20px;
+  font-size: 20px;
+}
+
+/* MAIN LAYOUT */
+.container {
+  display: flex;
+  padding: 20px;
+  gap: 20px;
+}
+
+/* SIDEBAR */
+.sidebar {
+  width: 230px;
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.menu-item {
+  padding: 12px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+  cursor: pointer;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.menu-item.active {
+  background: #eef4ff;
+  color: #1e5bff;
+  font-weight: bold;
+}
+
+/* MAIN CONTENT */
+.main {
+  flex: 1;
+}
+
+/* STATS */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+}
+
+.stat-card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+}
+
+.stat-card h4 {
+  margin: 0;
+  color: gray;
+}
+
+.stat-card h3 {
+  margin-top: 10px;
+}
+
+/* REQUESTS */
+.section {
+  margin-top: 30px;
+}
+
+.request-card {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  margin-top: 15px;
+}
+
+.request-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.badge {
+  background: #fff3c4;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 13px;
+}
+
+.info {
+  margin: 10px 0;
+  color: gray;
+  font-size: 14px;
+}
+
+.details {
+  background: #f7f9fc;
+  padding: 12px;
+  border-radius: 8px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 14px;
+}
+
+.actions {
+  display: flex;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.btn-confirm {
+  flex: 1;
+  background: #1e5bff;
+  color: white;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.btn-skip {
+  flex: 1;
+  background: white;
+  border: 1px solid #ccc;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div>
+    <h2>Transporter Dashboard</h2>
+    <p>Welcome back, <span id="username"></span></p>
+  </div>
+  <div class="header-icons">
+    🔔 ➜
+  </div>
+</div>
+
+<!-- BODY -->
+<div class="container">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <div class="menu-item active">📦 Pickup Requests</div>
+    <div class="menu-item">🧭 Route Optimization</div>
+    <div class="menu-item" id="analyticsBtn">📊 Analytics</div>
+    <div class="menu-item" id="problems">Problems</div>
+  </div>
+
+  <!-- MAIN -->
+  <div class="main">
+
+    <!-- STATS -->
+    <div class="stats">
+      <div class="stat-card">
+        <h4>Total Trips</h4>
+        <h3>45</h3>
+      </div>
+      <div class="stat-card">
+        <h4>Crops Transported</h4>
+        <h3>1250 <small>quintals</small></h3>
+      </div>
+      <div class="stat-card">
+        <h4>Revenue Earned</h4>
+        <h3>₹125,000</h3>
+      </div>
+      <div class="stat-card">
+        <h4>Average Rating</h4>
+        <h3>4.8 ⭐</h3>
+      </div>
+    </div>
+
+    <!-- REQUESTS -->
+    <div class="section">
+      <h3>Pickup Requests</h3>
+      <p style="color:gray">Manage your pickup requests and deliveries</p>
+
+      <div class="request-card">
+        <div class="request-header">
+          <strong>📍 Village Rampur</strong>
+          <span>3 farmers</span>
+        </div>
+
+        <h4>Ramesh Kumar</h4>
+        <p class="info">Wheat · 📦 50 quintals · 📍 3.2 km · 💰 ₹800</p>
+
+        <div class="details">
+          <span>Pickup Date: 12/24/2024</span>
+          <span>Market Price: ₹2050/quintal</span>
+        </div>
+
+        <div class="actions">
+          <button class="btn-confirm">✔ Confirm</button>
+          <button class="btn-skip">✖ Skip</button>
+        </div>
+      </div>
+
+      <div class="request-card">
+        <div class="request-header">
+          <strong>Suresh Patel</strong>
+          <span class="badge">Pending</span>
+        </div>
+
+        <p class="info">Rice · 📦 30 quintals · 📍 3.5 km · 💰 ₹875</p>
+
+        <div class="details">
+          <span>Pickup Date: 12/24/2024</span>
+          <span>Market Price: ₹3200/quintal</span>
+        </div>
+
+        <div class="actions">
+          <button class="btn-confirm">✔ Confirm</button>
+          <button class="btn-skip">✖ Skip</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+// Show logged-in user
+const name = localStorage.getItem("username") || "Transporter";
+document.getElementById("username").innerText = name;
+
+// ONLY ADDED: Analytics navigation
+document.getElementById("analyticsBtn").addEventListener("click", function () {
+  window.location.href = "analytics.html";
+});
+</script>
+
+</body>
+</html>

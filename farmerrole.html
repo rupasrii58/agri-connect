@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Farmer Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #f6f8f6;
+}
+
+/* Header */
+.header {
+  background: #ffffff;
+  padding: 15px 30px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.header h2 {
+  margin: 0;
+}
+
+.header p {
+  margin: 4px 0 0;
+  color: #555;
+}
+
+.header-icons {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 18px;
+}
+
+/* Layout */
+.dashboard {
+  display: flex;
+  padding: 30px;
+  gap: 30px;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 240px;
+  background: #ffffff;
+  padding: 20px;
+  border-radius: 14px;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar li {
+  padding: 14px 16px;
+  border-radius: 10px;
+  margin-bottom: 12px;
+  cursor: pointer;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.sidebar li.active,
+.sidebar li:hover {
+  background: #ecfdf3;
+  color: #16a34a;
+}
+
+/* Main */
+.main {
+  flex: 1;
+}
+
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.add-btn {
+  background: #16a34a;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+/* Empty state */
+.empty-box {
+  background: #ffffff;
+  margin-top: 30px;
+  padding: 70px;
+  border-radius: 18px;
+  text-align: center;
+}
+
+.empty-box .icon {
+  font-size: 55px;
+  color: #cbd5e1;
+  margin-bottom: 20px;
+}
+
+.center-btn {
+  margin-top: 25px;
+  background: #16a34a;
+  color: white;
+  padding: 12px 26px;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Header -->
+<div class="header">
+  <div>
+    <h2>Farmer Dashboard</h2>
+    <p>Welcome back, <b>trisha</b></p>
+  </div>
+
+  <div class="header-icons">
+    🔔 <span style="color:red;">2</span>
+    🚪
+  </div>
+</div>
+
+<!-- Dashboard -->
+<div class="dashboard">
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <ul>
+      <li class="active">📅 My Crops</li>
+      <li>🚚 Transporters</li>
+      <li>📈 Market Prices</li>
+      <li>📊 Analytics</li>
+      <li>KSK</li>
+    </ul>
+  </div>
+
+  <!-- Main -->
+  <div class="main">
+
+    <div class="main-header">
+      <div>
+        <h3>My Crops</h3>
+        <p>Manage your plantation and harvest schedule</p>
+      </div>
+
+      <button class="add-btn" onclick="addCrop()">＋ Add Crop</button>
+    </div>
+
+    <div class="empty-box">
+      <div class="icon">📅</div>
+      <h3>No crops yet</h3>
+      <p>Start by adding your first crop</p>
+
+      <button class="center-btn" onclick="addCrop()">＋ Add Crop</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+function addCrop() {
+  alert("Add Crop page will open here");
+}
+</script>
+
+</body>
+</html>
