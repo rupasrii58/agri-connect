@@ -6,4 +6,5 @@ ehthumbs.db
 .idea/
 .env
 *.log
+serviceAccountKey.json
 "@ | Set-Content -Path .gitignore
